@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-14T19:26:29.740Z",
+ "atualizado": "2026-12-14T20:30:02.750Z",
  "canais": [
   {
    "id": "bemfazer-loja",
@@ -78,6 +78,23 @@
    "canais": [],
    "titulo": "**bemfazercard.com.br**",
    "duracao": 8
+  },
+  {
+   "id": "s-mf55m1",
+   "tipo": "video",
+   "ativo": true,
+   "titulo": "bem fazer 2",
+   "texto": "",
+   "etiqueta": "",
+   "duracao": "",
+   "canais": [],
+   "dias": [],
+   "inicio": "",
+   "fim": "",
+   "horaIni": "",
+   "horaFim": "",
+   "repetir": 1,
+   "video": "midia/20261214202308-bem-fazer-card-onde-voce-economiza.mp4"
   },
   {
    "id": "s-vp585z",
@@ -200,10 +217,10 @@
    "repetir": 1
   },
   {
-   "id": "s-u4eej3",
+   "id": "s-z0q6c5",
    "tipo": "video",
    "ativo": true,
-   "titulo": "Bem fazer card economia",
+   "titulo": "",
    "texto": "",
    "etiqueta": "",
    "duracao": "",
@@ -214,7 +231,7 @@
    "horaIni": "",
    "horaFim": "",
    "repetir": 1,
-   "video": "midia/20261214192507-bem-fazer-card-um-dia-de-economia.mp4"
+   "video": "midia/20261214202212-bem-fazer-card-onde-voce-economiza.mp4"
   },
   {
    "id": "s-qw7lac",
@@ -320,6 +337,23 @@
    "horaIni": "",
    "horaFim": "",
    "repetir": 1
+  },
+  {
+   "id": "s-p37ieb",
+   "tipo": "video",
+   "ativo": true,
+   "titulo": "video 1",
+   "texto": "",
+   "etiqueta": "",
+   "duracao": "",
+   "canais": [],
+   "dias": [],
+   "inicio": "",
+   "fim": "",
+   "horaIni": "",
+   "horaFim": "",
+   "repetir": 1,
+   "video": "midia/20261214202034-bem-fazer-card-5-motivos.mp4"
   },
   {
    "id": "s-hmk2kb",
@@ -470,6 +504,23 @@
    "horaIni": "",
    "horaFim": "",
    "repetir": 1
+  },
+  {
+   "id": "s-lc8fqj",
+   "tipo": "video",
+   "ativo": true,
+   "titulo": "bem fazer 5",
+   "texto": "",
+   "etiqueta": "",
+   "duracao": "",
+   "canais": [],
+   "dias": [],
+   "inicio": "",
+   "fim": "",
+   "horaIni": "",
+   "horaFim": "",
+   "repetir": 1,
+   "video": "midia/20261214202417-bem-fazer-card-menos-de-r1-por-dia.mp4"
   },
   {
    "id": "s-0uz9km",
@@ -635,6 +686,23 @@
    "horaIni": "",
    "horaFim": "",
    "repetir": 1
+  },
+  {
+   "id": "s-aedsfr",
+   "tipo": "video",
+   "ativo": true,
+   "titulo": "bem fazer 4",
+   "texto": "",
+   "etiqueta": "",
+   "duracao": "",
+   "canais": [],
+   "dias": [],
+   "inicio": "",
+   "fim": "",
+   "horaIni": "",
+   "horaFim": "",
+   "repetir": 1,
+   "video": "midia/20261214202336-bem-fazer-card-onde-voce-economiza.mp4"
   },
   {
    "id": "s-k2przq",
