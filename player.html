@@ -15,10 +15,10 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #000; cursor: none;
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  body.girar90 #tela, body.girar270 #tela { inset: auto; top: 50%; left: 50%; width: 100vh; height: 100vw; }
+  body.girar90 #tela, body.girar270 #tela { top:auto;right:auto;bottom:auto;left:auto; top: 50%; left: 50%; width: 100vh; height: 100vw; }
   body.girar90 #tela { transform: translate(-50%, -50%) rotate(90deg); }
   body.girar270 #tela { transform: translate(-50%, -50%) rotate(-90deg); }
-  #tela { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--fundo, #0b2540); color: #fff; }
+  #tela { position: fixed; top:0;right:0;bottom:0;left:0; display: flex; flex-direction: column; background: var(--fundo, #0b2540); color: #fff; }
 
   /* Cabeçalho */
   #topo { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
@@ -34,7 +34,7 @@
 
   /* Área dos slides */
   #palco { flex: 1 1 auto; position: relative; overflow: hidden; }
-  .slide { position: absolute; inset: 0; opacity: 0; display: flex; overflow: hidden; will-change: transform, opacity; }
+  .slide { position: absolute; top:0;right:0;bottom:0;left:0; opacity: 0; display: flex; overflow: hidden; will-change: transform, opacity; }
   .slide.ativo { opacity: 1; z-index: 2; }
   .slide.saindo { opacity: 1; z-index: 1; }
 
@@ -128,21 +128,21 @@
   /* Clima */
   .m-clima { flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 5vmin; background: #34495e; }
   .m-clima .cc { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; text-shadow: 0 .3vmin 1.2vmin rgba(0,0,0,.35); }
-  .ceu { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  .ceu { position: absolute; top:0;right:0;bottom:0;left:0; z-index: 0; overflow: hidden; }
   /* fundo fotográfico */
-  .ceu .foto { position: absolute; inset: -4%; background-size: cover; background-position: center; animation: ceuMove 40s ease-in-out infinite alternate; }
+  .ceu .foto { position: absolute; top:-4%;right:-4%;bottom:-4%;left:-4%; background-size: cover; background-position: center; animation: ceuMove 40s ease-in-out infinite alternate; }
   @keyframes ceuMove { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.12) translate(-2%, -2%); } }
-  .ceu .veu { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.28) 55%, rgba(0,0,0,.45) 100%); }
+  .ceu .veu { position: absolute; top:0;right:0;bottom:0;left:0; background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.28) 55%, rgba(0,0,0,.45) 100%); }
   /* chuva */
   .gota { position: absolute; top: -10%; width: .18vmin; height: 7vmin; background: linear-gradient(transparent, rgba(225,235,250,.55));
     animation: cai linear infinite; }
   @keyframes cai { to { transform: translateY(125vh) translateX(-6vmin); } }
   /* relâmpago */
-  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: raio 7s infinite; }
+  .flash { position: absolute; top:0;right:0;bottom:0;left:0; background: #fff; opacity: 0; animation: raio 7s infinite; }
   @keyframes raio { 0%, 88%, 92%, 100% { opacity: 0; } 89% { opacity: .55; } 90% { opacity: .1; } 91% { opacity: .4; } }
   .m-clima .dia { position: relative; overflow: hidden; background: #334 center / cover no-repeat; border: .25vmin solid rgba(255,255,255,.45);
     box-shadow: 0 1vmin 3vmin rgba(0,0,0,.35); min-width: 21vmin; padding: 2.2vmin 2.6vmin; }
-  .m-clima .dia::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.38); }
+  .m-clima .dia::before { content: ""; position: absolute; top:0;right:0;bottom:0;left:0; background: rgba(0,0,0,.38); }
   .m-clima .dia > * { position: relative; }
   .m-clima .dia .cond { font-size: 2.1vmin; opacity: .95; margin-top: .6vmin; }
   .m-clima .cidade { font-size: 4vmin; opacity: .9; margin-bottom: 1vmin; }
@@ -273,7 +273,7 @@
   .m-imagem img { width: 100%; height: 100%; object-fit: contain; }
 
   /* Mensagens do sistema */
-  #msg { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center;
+  #msg { position: fixed; top:0;right:0;bottom:0;left:0; display: none; align-items: center; justify-content: center; text-align: center;
     background: #0b2540; color: #fff; font-size: 3.5vmin; padding: 8vmin; z-index: 10; line-height: 1.5; }
   #status { position: fixed; right: 1vmin; bottom: 8vmin; width: 1.4vmin; height: 1.4vmin; border-radius: 50%; background: transparent; z-index: 5; }
   #status.offline { background: #e53935; }
@@ -324,7 +324,7 @@ const PRECISA_INTERNET = ['clima', 'manchetes'];
 const $ = id => document.getElementById(id);
 const palco = $('palco');
 
-function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function mostrarMsg(t) { $('msg').innerHTML = t; $('msg').style.display = t ? 'flex' : 'none'; }
 
 /* ---------- Relógio ---------- */
@@ -552,7 +552,7 @@ function marcaHTML(cls = '', cor = 'branca') {
 function htmlCartoes(s) {
   const cartao = (cls, nome, mat) => `<div class="cartao ${cls}"><span class="c-ic">${CORACAO_SVG}</span>${marcaHTML('wm-cartao', cls === 'c2' ? 'branca' : 'azul')}
     <div class="c-mat">MATRÍCULA: ${mat}</div><div class="c-nome">${nome}</div></div>`;
-  const selo1 = s.selo1 ?? 'Tudo a partir de **R$ 29,90** por mês', selo2 = s.selo2 ?? 'Desconto de **até 80%**';
+  const selo1 = s.selo1 != null ? s.selo1 : 'Tudo a partir de **R$ 29,90** por mês', selo2 = s.selo2 != null ? s.selo2 : 'Desconto de **até 80%**';
   return `<div class="arte cartoes">
     ${cartao('c1', 'MARIA SOUZA', '0001-00028-00')}${cartao('c2', 'JOÃO PEREIRA', '0001-00031-00')}${cartao('c3', 'ANA LIMA', '0001-00042-00')}
     <div class="coracao-solto">${CORACAO_SVG}</div>
@@ -667,7 +667,7 @@ function htmlClima() {
     const nome = new Date(t + 'T12:00:00').toLocaleDateString('pt-BR', {weekday: 'short'}).replace('.', '');
     const tp = tipoCeu(dd.weather_code[k], 1);
     return `<div class="dia" style="background-image:url('${esc(fotoCeu(tp))}')"><b>${nome}</b><div class="ic">${ic2}</div><div class="mm">${Math.round(dd.temperature_2m_max[k])}° / ${Math.round(dd.temperature_2m_min[k])}°</div>
-      <div class="cond">${NOME_CEU[tp]}</div><div class="ch">💧 ${dd.precipitation_probability_max[k] ?? 0}%</div></div>`;
+      <div class="cond">${NOME_CEU[tp]}</div><div class="ch">💧 ${dd.precipitation_probability_max[k] != null ? dd.precipitation_probability_max[k] : 0}%</div></div>`;
   }).join('');
   return `<div class="cidade">${esc(cidade().nome)} • agora</div>
     <div class="agora"><span class="ic">${ic}</span><span class="t">${Math.round(a.temperature_2m)}°</span></div>
