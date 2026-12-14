@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-14T19:26:16.468Z",
+ "atualizado": "2026-12-14T19:26:29.740Z",
  "canais": [
   {
    "id": "bemfazer-loja",
@@ -85,21 +85,6 @@
    "ativo": true,
    "titulo": "Dr Daniel Branco",
    "imagem": "midia/20261119122304-dr-daniel-branco.jpg",
-   "duracao": 15,
-   "canais": [],
-   "dias": [],
-   "inicio": "",
-   "fim": "",
-   "horaIni": "",
-   "horaFim": "",
-   "repetir": 1
-  },
-  {
-   "id": "s-bcjizg",
-   "tipo": "imagem",
-   "ativo": true,
-   "titulo": "Amil Contabilidade",
-   "imagem": "",
    "duracao": 15,
    "canais": [],
    "dias": [],
