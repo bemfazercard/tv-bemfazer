@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-11T14:19:30.521Z",
+ "atualizado": "2026-12-14T19:26:16.468Z",
  "canais": [
   {
    "id": "bemfazer-loja",
@@ -95,6 +95,21 @@
    "repetir": 1
   },
   {
+   "id": "s-bcjizg",
+   "tipo": "imagem",
+   "ativo": true,
+   "titulo": "Amil Contabilidade",
+   "imagem": "",
+   "duracao": 15,
+   "canais": [],
+   "dias": [],
+   "inicio": "",
+   "fim": "",
+   "horaIni": "",
+   "horaFim": "",
+   "repetir": 1
+  },
+  {
    "id": "s-1i9z1g",
    "tipo": "imagem",
    "ativo": true,
@@ -125,11 +140,11 @@
    "repetir": 1
   },
   {
-   "id": "s-bcjizg",
+   "id": "s-lqrk1d",
    "tipo": "imagem",
    "ativo": true,
-   "titulo": "Amil Contabilidade",
-   "imagem": "",
+   "titulo": "Hsa Coracao",
+   "imagem": "midia/20261119122313-hsa-coracao.jpg",
    "duracao": 15,
    "canais": [],
    "dias": [],
@@ -200,19 +215,21 @@
    "repetir": 1
   },
   {
-   "id": "s-lqrk1d",
-   "tipo": "imagem",
+   "id": "s-u4eej3",
+   "tipo": "video",
    "ativo": true,
-   "titulo": "Hsa Coracao",
-   "imagem": "midia/20261119122313-hsa-coracao.jpg",
-   "duracao": 15,
+   "titulo": "Bem fazer card economia",
+   "texto": "",
+   "etiqueta": "",
+   "duracao": "",
    "canais": [],
    "dias": [],
    "inicio": "",
    "fim": "",
    "horaIni": "",
    "horaFim": "",
-   "repetir": 1
+   "repetir": 1,
+   "video": "midia/20261214192507-bem-fazer-card-um-dia-de-economia.mp4"
   },
   {
    "id": "s-qw7lac",
@@ -320,11 +337,11 @@
    "repetir": 1
   },
   {
-   "id": "s-xiwrt1",
+   "id": "s-hmk2kb",
    "tipo": "imagem",
    "ativo": true,
-   "titulo": "Amazon Cursos",
-   "imagem": "midia/20261211134738-amazon-cursos.jpg",
+   "titulo": "Amil Contabilidade",
+   "imagem": "midia/20261211134740-amil-contabilidade.jpg",
    "duracao": 15,
    "canais": [],
    "dias": [],
@@ -335,11 +352,11 @@
    "repetir": 1
   },
   {
-   "id": "s-hmk2kb",
+   "id": "s-xiwrt1",
    "tipo": "imagem",
    "ativo": true,
-   "titulo": "Amil Contabilidade",
-   "imagem": "midia/20261211134740-amil-contabilidade.jpg",
+   "titulo": "Amazon Cursos",
+   "imagem": "midia/20261211134738-amazon-cursos.jpg",
    "duracao": 15,
    "canais": [],
    "dias": [],
