@@ -328,15 +328,26 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
 function mostrarMsg(t) { $('msg').innerHTML = t; $('msg').style.display = t ? 'flex' : 'none'; }
 
 /* ---------- Relógio ---------- */
+// fuso da cidade (vem do serviço do clima); sem ele, horário de Altamira/Belém.
+// Assim o relógio fica certo mesmo se o fuso da TV box estiver errado.
+function fusoTela() { return (typeof clima !== 'undefined' && clima && clima.timezone) || 'America/Belem'; }
 function tick() {
   const d = new Date();
-  $('hora').textContent = d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
-  const dt = d.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long'});
+  let hh, dt;
+  try {
+    hh = d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone: fusoTela()});
+    dt = d.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long', timeZone: fusoTela()});
+  } catch (_) {
+    hh = d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+    dt = d.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long'});
+  }
+  $('hora').textContent = hh;
   $('data').textContent = dt.charAt(0).toUpperCase() + dt.slice(1);
   document.querySelectorAll('.relogio-vivo').forEach(el => el.textContent = $('hora').textContent);
   document.querySelectorAll('.data-viva').forEach(el => el.textContent = $('data').textContent);
 }
 setInterval(tick, 1000); tick();
+setInterval(() => { try { mostrarClimaTopo(); } catch (_) {} }, 60000);   // ícone do topo acompanha a fase do dia
 
 /* ---------- Carregar programação ---------- */
 async function carregar() {
@@ -619,7 +630,7 @@ async function atualizarClima() {
   const c = cidade();
   try {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}` +
-      `&current=temperature_2m,weather_code,relative_humidity_2m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+      `&current=temperature_2m,weather_code,relative_humidity_2m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset` +
       `&timezone=auto&forecast_days=4`, {cache: 'no-store'});
     if (!r.ok) throw 0;
     clima = await r.json(); climaEm = Date.now(); ultimoOnline = Date.now();
@@ -629,20 +640,41 @@ async function atualizarClima() {
 function mostrarClimaTopo() {
   const box = $('climaTopo');
   if (!canal || canal.clima === false || !climaValido()) { box.style.display = 'none'; return; }
-  const a = clima.current, [ic, d] = wmo(a.weather_code, a.is_day);
+  const a = clima.current, [ic, d] = wmo(a.weather_code, faseDia() === 'noite' ? 0 : 1);
   box.innerHTML = `<span class="ic">${ic}</span><span>${Math.round(a.temperature_2m)}°C<small>${esc(cidade().nome)}</small></span>`;
   box.title = d; box.style.display = 'flex';
 }
-// Classifica o tempo de cada dia em um tipo de fundo fotográfico
-function tipoCeu(code, dia = 1) {
+// Hora local da cidade ("2026-12-18T18:12") -> instante real, usando o fuso que o serviço do clima informa
+function instanteCidade(iso) {
+  const [d, h] = String(iso).split('T'), [Y, M, D] = d.split('-').map(Number), [hh, mm] = (h || '0:0').split(':').map(Number);
+  return Date.UTC(Y, M - 1, D, hh, mm) - ((clima && clima.utc_offset_seconds) || 0) * 1000;
+}
+// Fase do dia pelo nascer e pôr do sol reais da cidade: 'amanhecer' | 'dia' | 'entardecer' | 'noite'
+function faseDia() {
+  const dd = clima && clima.daily;
+  if (!dd || !dd.sunrise || !dd.sunset) return clima && clima.current && clima.current.is_day === 0 ? 'noite' : 'dia';
+  const agora = Date.now(), MIN = 60000;
+  let dia = false;
+  for (let k = 0; k < dd.sunrise.length; k++) {
+    const nasce = instanteCidade(dd.sunrise[k]), poe = instanteCidade(dd.sunset[k]);
+    if (agora >= nasce - 35 * MIN && agora < nasce + 45 * MIN) return 'amanhecer';
+    if (agora >= poe - 60 * MIN && agora < poe + 25 * MIN) return 'entardecer';
+    if (agora >= nasce && agora < poe) dia = true;
+  }
+  return dia ? 'dia' : 'noite';
+}
+// Classifica o tempo em um tipo de fundo fotográfico (fase: 'dia' para a previsão dos próximos dias)
+function tipoCeu(code, fase = 'dia') {
+  if (fase === 1) fase = 'dia'; if (fase === 0) fase = 'noite';
   if (code >= 95 || code === 65 || code === 67 || code === 82) return 'tempestade';   // trovoada ou chuva forte
   if ((code >= 51 && code <= 67) || (code >= 80 && code <= 81)) return 'chuva';
   if (code === 45 || code === 48) return 'neblina';
-  if (dia === 0) return 'noite';
+  if (fase === 'noite') return 'noite';
+  if (fase === 'amanhecer' || fase === 'entardecer') return fase;                    // nascer / pôr do sol
   if (code === 3) return 'nublado';
   return 'limpo';                                                                    // céu limpo e poucas nuvens
 }
-const NOME_CEU = {limpo: 'Ensolarado', nublado: 'Nublado', chuva: 'Chuva', tempestade: 'Tempestade', neblina: 'Neblina', noite: 'Noite'};
+const NOME_CEU = {limpo: 'Ensolarado', nublado: 'Nublado', chuva: 'Chuva', tempestade: 'Tempestade', neblina: 'Neblina', noite: 'Noite', amanhecer: 'Amanhecer', entardecer: 'Pôr do sol'};
 function fotoCeu(tipo) {
   const f = (prog && prog.fundosClima) || {};
   return f[tipo] || new URL('clima-' + tipo + '.jpg', BASE).href;
@@ -650,7 +682,7 @@ function fotoCeu(tipo) {
 function aleat(a, b) { return a + Math.random() * (b - a); }
 function cenaClima() {
   if (!clima) return '';
-  const c = clima.current.weather_code, tipo = tipoCeu(c, clima.current.is_day);
+  const c = clima.current.weather_code, tipo = tipoCeu(c, faseDia());
   let h = `<div class="foto" style="background-image:url('${esc(fotoCeu(tipo))}')"></div><div class="veu"></div>`;
   if (tipo === 'chuva' || tipo === 'tempestade') {
     const n = tipo === 'tempestade' ? 110 : 60;
@@ -661,11 +693,15 @@ function cenaClima() {
 }
 function htmlClima() {
   if (!clima) return '';
-  const a = clima.current, [ic, desc] = wmo(a.weather_code, a.is_day), dd = clima.daily;
+  const fase = faseDia(), a = clima.current, dd = clima.daily;
+  let [ic, desc] = wmo(a.weather_code, fase === 'noite' ? 0 : 1);
+  const tipoAgora = tipoCeu(a.weather_code, fase);
+  if (tipoAgora === 'entardecer') { ic = '🌅'; desc += ' • pôr do sol'; }
+  else if (tipoAgora === 'amanhecer') { ic = '🌄'; desc += ' • amanhecer'; }
   const dias = dd.time.slice(1, 4).map((t, i) => {
     const k = i + 1, [ic2] = wmo(dd.weather_code[k]);
     const nome = new Date(t + 'T12:00:00').toLocaleDateString('pt-BR', {weekday: 'short'}).replace('.', '');
-    const tp = tipoCeu(dd.weather_code[k], 1);
+    const tp = tipoCeu(dd.weather_code[k], 'dia');
     return `<div class="dia" style="background-image:url('${esc(fotoCeu(tp))}')"><b>${nome}</b><div class="ic">${ic2}</div><div class="mm">${Math.round(dd.temperature_2m_max[k])}° / ${Math.round(dd.temperature_2m_min[k])}°</div>
       <div class="cond">${NOME_CEU[tp]}</div><div class="ch">💧 ${dd.precipitation_probability_max[k] != null ? dd.precipitation_probability_max[k] : 0}%</div></div>`;
   }).join('');
@@ -704,7 +740,7 @@ function urlsDeMidia(dados) {
   (dados.slides || []).forEach(s => ['imagem', 'video'].forEach(k => { if (s[k] && !String(s[k]).startsWith('data:')) u.add(new URL(s[k], BASE).href); }));
   (dados.canais || []).forEach(c => { if (c.logo && !c.logo.startsWith('data:')) u.add(new URL(c.logo, BASE).href); });
   if ((dados.slides || []).some(s => s.tipo === 'clima'))
-    ['limpo', 'nublado', 'chuva', 'tempestade', 'neblina', 'noite'].forEach(t => {
+    ['limpo', 'nublado', 'chuva', 'tempestade', 'neblina', 'noite', 'amanhecer', 'entardecer'].forEach(t => {
       const f = (dados.fundosClima || {})[t]; if (!f || !f.startsWith('data:')) u.add(f ? new URL(f, BASE).href : new URL('clima-' + t + '.jpg', BASE).href); });
   return [...u];
 }
