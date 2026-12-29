@@ -147,6 +147,7 @@
           <option value="relogio">Relógio</option>
           <option value="clima">Clima / previsão (precisa de internet)</option>
           <option value="manchetes">Manchetes de notícias (precisa de internet)</option>
+          <option value="contatos">QR codes de contato (WhatsApp, site, Instagram)</option>
         </select>
         <button class="b p" onclick="novoSlide()">+ Novo</button>
       </div>
@@ -250,7 +251,7 @@
 const CHAVE = 'tvcorp_painel_v1';
 const AMOSTRA = {"versao": 1, "atualizado": "2026-11-18T12:00:00.000Z", "canais": [{"id": "bemfazer-loja", "nome": "Bem Fazer Card", "orientacao": "auto", "cor": "#2a1450", "fundo": "#130a24", "destaque": "#e8217f", "duracaoPadrao": 10, "rodape": false, "logoNoM": true, "clima": true, "cidade": "Altamira", "transicao": "aleatoria", "tema": "bemfazer"}], "slides": [{"id": "bf-relogio", "tipo": "relogio", "ativo": true, "canais": [], "titulo": "**bemfazercard.com.br**", "duracao": 8}, {"id": "bf-economia", "tipo": "campanha", "ativo": true, "canais": [], "etiqueta": "Seu benefício começa aqui.", "titulo": "Descontos *exclusivos* para *você*", "texto": "Descontos imperdíveis em mais de **100 parceiros**: médicos, clínicas, restaurantes, lojas, academias, salões de beleza e muito mais.", "chamada": "Quero meu cartão", "duracao": 12, "repetir": 2, "arte": "cartoes"}, {"id": "bf-planos", "tipo": "aviso", "ativo": true, "canais": [], "etiqueta": "Planos", "titulo": "Tudo a partir de *R$ 29,90* por mês", "texto": "Plano Básico — **R$ 29,90/mês**\nPlano Mais — **R$ 179,90/mês**\nAssinatura anual.", "duracao": 12, "chamada": ""}, {"id": "bf-clima", "tipo": "clima", "ativo": true, "canais": [], "titulo": "Previsão do tempo", "duracao": 10}, {"id": "bf-rede", "tipo": "aviso", "ativo": true, "canais": [], "etiqueta": "Rede parceira", "titulo": "Use em *vários* lugares", "texto": "Saúde • Mercados • Beleza\nMateriais elétricos • Celular\nAuto center • Educação", "duracao": 12}, {"id": "bf-brinde", "tipo": "aviso", "ativo": true, "canais": [], "etiqueta": "Cliente em dia", "titulo": "Tem *brinde* para você!", "texto": "Clientes com a mensalidade em dia ganham brinde. Passe aqui na loja.", "chamada": "Box 05 • Camelódromo", "duracao": 10}, {"id": "bf-manchetes", "tipo": "manchetes", "ativo": true, "canais": [], "titulo": "Últimas notícias", "etiqueta": "Últimas notícias", "duracao": 15}, {"id": "bf-onde", "tipo": "aviso", "ativo": true, "canais": [], "etiqueta": "Onde estamos", "titulo": "Box 05 – *Camelódromo* José Goes", "texto": "Shopping de Variedades • Altamira\n**bemfazercard.com.br**", "duracao": 10, "arte": "nenhuma"}], "noticias": []};
 const DIAS = [['seg','Seg'],['ter','Ter'],['qua','Qua'],['qui','Qui'],['sex','Sex'],['sab','Sáb'],['dom','Dom']];
-const NOMES_TIPO = {aviso:'Aviso', campanha:'Campanha', noticia:'Notícia', indicador:'Indicador', imagem:'Imagem', video:'Vídeo', relogio:'Relógio', clima:'Clima', manchetes:'Manchetes'};
+const NOMES_TIPO = {aviso:'Aviso', campanha:'Campanha', noticia:'Notícia', indicador:'Indicador', imagem:'Imagem', video:'Vídeo', relogio:'Relógio', clima:'Clima', manchetes:'Manchetes', contatos:'QR codes'};
 let dados = null, slideSel = null, canalSel = null;
 
 const $ = id => document.getElementById(id);
@@ -510,6 +511,7 @@ function novoSlide() {
   if (tipo === 'video') s.duracao = '';
   if (tipo === 'relogio') s.duracao = 8;
   if (tipo === 'clima') { s.titulo = 'Previsão do tempo'; s.duracao = 10; }
+  if (tipo === 'contatos') { s.titulo = 'Fale com a *gente*'; s.etiqueta = 'Contato'; s.texto = 'Aponte a câmera do celular para o QR code'; s.duracao = 14; }
   if (tipo === 'manchetes') { s.titulo = 'Últimas notícias'; s.etiqueta = 'Últimas notícias'; s.duracao = 15; s.quantidade = ''; }
   dados.slides.push(s); salvar(); editarSlide(s.id);
 }
@@ -551,6 +553,9 @@ function editarSlide(id) {
   if (t === 'manchetes') h += `<div class="aviso-box">Mostra as manchetes mais recentes (título, fonte e horário) buscadas pelo robô de notícias (veja o LEIA-ME).
     A cada exibição mostra manchetes diferentes. <b>Só aparece quando a TV tem internet.</b></div>`
     + campo('Etiqueta', 'etiqueta', s) + campo('Quantas manchetes por tela (1 a 6, vazio = automático)', 'quantidade', s, 'number', 'min="1" max="6"');
+  if (t === 'contatos') h += `<div class="aviso-box">Mostra os 3 QR codes juntos, cada um com o seu nome: <b>WhatsApp</b> (93) 99235-5589, <b>site</b> bemfazercard.netlify.app e <b>Instagram</b> @bemfazercard.
+    Os QR codes também aparecem sozinhos, flutuando no canto da tela, durante os outros conteúdos (dá para desligar na aba Canais).</div>`
+    + campo('Etiqueta', 'etiqueta', s) + campo('Título', 'titulo', s) + campo('Frase de baixo', 'texto', s);
   if (t === 'imagem' || t === 'video') h += campo('Nome do parceiro (só para você achar na lista)', 'titulo', s, 'text', 'placeholder="ex.: Farmácia Confiança"');
   if (['campanha','noticia','imagem'].includes(t)) {
     h += `<label>Imagem</label>
@@ -671,6 +676,7 @@ function editarCanal(id) {
         ${[['aleatoria','Variada (alterna sozinha)'],['deslizar','Deslizar'],['zoom','Zoom'],['subir','Subir'],['cortina','Cortina'],['fade','Esmaecer (suave)']]
           .map(([v,n]) => `<option value="${v}" ${(c.transicao || 'aleatoria') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>
     <div class="chips" style="margin-top:8px"><label><input type="checkbox" ${c.parceirosTelaCheia !== false ? 'checked' : ''} onchange="setC('parceirosTelaCheia', this.checked)"> Parceiros em tela cheia (esconde o topo)</label>
+      <label><input type="checkbox" ${c.qrFlutuante !== false ? 'checked' : ''} onchange="setC('qrFlutuante', this.checked)"> QR codes de contato flutuando no canto da tela</label>
       <label><input type="checkbox" ${c.kenburns !== false ? 'checked' : ''} onchange="setC('kenburns', this.checked)"> Zoom lento nas fotos de campanha (parceiros nunca têm zoom)</label></div>
     <h2 style="margin-top:18px">Com internet</h2>
     <div class="chips">

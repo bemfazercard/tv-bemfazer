@@ -72,6 +72,22 @@
    "duracao": 15
   },
   {
+   "tipo": "contatos",
+   "ativo": true,
+   "titulo": "Fale com a *gente*",
+   "etiqueta": "Contato",
+   "texto": "Aponte a câmera do celular para o QR code",
+   "duracao": 14,
+   "canais": [],
+   "dias": [],
+   "inicio": "",
+   "fim": "",
+   "horaIni": "",
+   "horaFim": "",
+   "repetir": 1,
+   "id": "s_contatos1"
+  },
+  {
    "id": "bf-relogio",
    "tipo": "relogio",
    "ativo": true,
@@ -444,6 +460,22 @@
    "horaIni": "",
    "horaFim": "",
    "repetir": 1
+  },
+  {
+   "tipo": "contatos",
+   "ativo": true,
+   "titulo": "Fale com a *gente*",
+   "etiqueta": "Contato",
+   "texto": "Aponte a câmera do celular para o QR code",
+   "duracao": 14,
+   "canais": [],
+   "dias": [],
+   "inicio": "",
+   "fim": "",
+   "horaIni": "",
+   "horaFim": "",
+   "repetir": 1,
+   "id": "s_contatos2"
   },
   {
    "id": "s-gvm0bb",

@@ -272,6 +272,65 @@
   #tela.tela-cheia #rodape { display: none !important; }
   .m-imagem img { width: 100%; height: 100%; object-fit: contain; }
 
+
+  /* ---------- QR codes de contato (WhatsApp / site / Instagram) ---------- */
+  .ic-cont { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex: 0 0 auto; color: #fff; }
+  .ic-cont svg { width: 58%; height: 58%; }
+  .ic-whatsapp { background: #25d366; }
+  .ic-site { background: linear-gradient(135deg, #ff4f9a, #9b2bd6); }
+  .ic-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+  /* selo flutuante discreto */
+  #qrFlut { position: absolute; z-index: 6; display: flex; align-items: center; gap: 1.6vmin; padding: 1.3vmin 2vmin 1.3vmin 1.3vmin;
+    background: rgba(20, 10, 40, .78); border: .15vmin solid rgba(255,255,255,.18); border-radius: 2.2vmin;
+    box-shadow: 0 1.5vmin 4vmin rgba(0,0,0,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none; transform: translateY(3vmin) scale(.92); transition: opacity .8s ease, transform .8s cubic-bezier(.22,.9,.25,1); }
+  #qrFlut.on { opacity: 1; transform: none; }
+  #qrFlut.on .qf-in { animation: qfFlutua 5s ease-in-out infinite; }
+  @keyframes qfFlutua { 50% { transform: translateY(-.8vmin); } }
+  #qrFlut .qf-in { display: flex; align-items: center; gap: 1.6vmin; }
+  #qrFlut .qf-qr { position: relative; width: 13vmin; height: 13vmin; background: #fff; border-radius: 1.2vmin; padding: .6vmin; flex: 0 0 auto; }
+  #qrFlut .qf-qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  #qrFlut .qf-qr::after { content: ''; position: absolute; top: -.5vmin; right: -.5vmin; bottom: -.5vmin; left: -.5vmin; border-radius: 1.6vmin; border: .3vmin solid var(--qfcor, #e8217f); opacity: 0; animation: qfAnel 2.6s ease-out infinite; }
+  @keyframes qfAnel { 0% { opacity: .9; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.12); } }
+  #qrFlut .qf-txt { display: flex; flex-direction: column; gap: .5vmin; white-space: nowrap; }
+  #qrFlut .qf-t { display: flex; align-items: center; gap: 1vmin; font-size: 2.3vmin; font-weight: 800; color: #fff; line-height: 1.1; }
+  #qrFlut .qf-t .ic-cont { width: 3.6vmin; height: 3.6vmin; }
+  #qrFlut .qf-s { font-size: 1.9vmin; font-weight: 600; color: rgba(255,255,255,.8); }
+  #qrFlut .qf-c { font-size: 1.7vmin; font-weight: 600; color: #ffb3d6; display: flex; align-items: center; gap: .7vmin; }
+  #qrFlut .qf-c i { font-style: normal; display: inline-block; animation: qfAponta 1.6s ease-in-out infinite; }
+  @keyframes qfAponta { 50% { transform: translateX(-.8vmin); } }
+  #qrFlut.on .qf-t, #qrFlut.on .qf-s, #qrFlut.on .qf-c { animation: tSobe .7s cubic-bezier(.22,.9,.25,1) both; }
+  #qrFlut.on .qf-s { animation-delay: .15s; } #qrFlut.on .qf-c { animation-delay: .3s; }
+  #qrFlut.p-bd { right: 3vmin; bottom: 3vmin; } #qrFlut.p-be { left: 3vmin; bottom: 3vmin; }
+  #qrFlut.p-cd { right: 3vmin; top: 50%; margin-top: -9vmin; }
+  #tela:not(.tela-cheia) #qrFlut.p-bd, #tela:not(.tela-cheia) #qrFlut.p-be { bottom: calc(3vmin + var(--hRod, 0px)); }
+  /* tela "Fale com a gente" com os 3 QR codes */
+  .m-contatos { flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5vmin 6vmin; gap: 3vmin; }
+  .m-contatos .ct-topo .etiqueta { margin: 0 auto 1.4vmin; }
+  .m-contatos .titulo { font-size: 6.4vmin; }
+  .m-contatos .ct-dica { font-size: 2.7vmin; color: rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center; gap: 1.2vmin; margin-top: 1vmin; }
+  .m-contatos .ct-dica .cel { display: inline-block; font-size: 3.6vmin; animation: ctCel 2.4s ease-in-out infinite; }
+  @keyframes ctCel { 0%,100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-.8vmin); } }
+  .ct-cards { display: flex; gap: 3vmin; justify-content: center; }
+  body.vertical .ct-cards { flex-direction: column; align-items: center; gap: 2.6vmin; }
+  .ct-card { position: relative; display: flex; align-items: center; gap: 2.6vmin; background: rgba(255,255,255,.07); border: .15vmin solid rgba(255,255,255,.16);
+    border-radius: 2.6vmin; padding: 2vmin 3vmin 2vmin 2vmin; text-align: left; width: 74vmin; box-shadow: 0 2vmin 5vmin rgba(0,0,0,.3); }
+  body.horizontal .ct-card { flex-direction: column; text-align: center; width: 34vmin; padding: 2.6vmin; }
+  .ct-card .ct-qr { width: 21vmin; height: 21vmin; background: #fff; border-radius: 1.6vmin; padding: .8vmin; flex: 0 0 auto; }
+  body.horizontal .ct-card .ct-qr { width: 25vmin; height: 25vmin; }
+  .ct-card .ct-qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .ct-card .ct-t { display: flex; align-items: center; gap: 1.2vmin; font-size: 3.4vmin; font-weight: 800; white-space: nowrap; }
+  body.horizontal .ct-card .ct-t { justify-content: center; font-size: 2.9vmin; }
+  body.horizontal .ct-card { width: 42vmin; }
+  .ct-card .ct-t .ic-cont { width: 5vmin; height: 5vmin; }
+  .ct-card .ct-s { font-size: 2.4vmin; font-weight: 600; color: rgba(255,255,255,.8); margin-top: .8vmin; }
+  .ct-card .ct-m { font-size: 2.1vmin; color: #ffb3d6; margin-top: .8vmin; font-weight: 600; }
+  .slide.ativo .ct-card { animation: tSobe .8s cubic-bezier(.22,.9,.25,1) both, ctBrilho 6s ease-in-out infinite; }
+  .slide.ativo .ct-card:nth-child(1) { animation-delay: .7s, 1.6s; } .slide.ativo .ct-card:nth-child(2) { animation-delay: .9s, 3.6s; } .slide.ativo .ct-card:nth-child(3) { animation-delay: 1.1s, 5.6s; }
+  @keyframes ctBrilho { 0%, 30%, 100% { box-shadow: 0 2vmin 5vmin rgba(0,0,0,.3); border-color: rgba(255,255,255,.16); transform: none; }
+    12% { box-shadow: 0 0 0 .5vmin rgba(232,33,127,.55), 0 2vmin 6vmin rgba(232,33,127,.35); border-color: rgba(255,120,190,.7); transform: scale(1.03); } }
+  .slide.ativo .ct-topo, .slide.ativo .ct-dica { animation: tSobe .8s .4s cubic-bezier(.22,.9,.25,1) both; }
+  .slide.ativo .ct-dica { animation-delay: 1.4s; }
   /* Mensagens do sistema */
   #msg { position: fixed; top:0;right:0;bottom:0;left:0; display: none; align-items: center; justify-content: center; text-align: center;
     background: #0b2540; color: #fff; font-size: 3.5vmin; padding: 8vmin; z-index: 10; line-height: 1.5; }
@@ -286,6 +345,7 @@
     <div id="direita"><div id="climaTopo"></div><div id="relogio"><div class="h" id="hora">--:--</div><div class="d" id="data"></div></div></div>
   </div>
   <div id="palco"></div>
+  <div id="qrFlut"><div class="qf-in"><div class="qf-qr"><img alt=""></div><div class="qf-txt"><div class="qf-t"></div><div class="qf-s"></div><div class="qf-c"><i>◀</i> aponte a câmera do celular</div></div></div></div>
   <div id="rodape" style="display:none"><div class="rotulo" id="rotuloRodape">Notícias</div><div class="faixa"><span id="faixa"></span></div></div>
 </div>
 <div id="msg"></div>
@@ -347,6 +407,7 @@ function tick() {
   document.querySelectorAll('.data-viva').forEach(el => el.textContent = $('data').textContent);
 }
 setInterval(tick, 1000); tick();
+setTimeout(qrFlutuante, 12000);   // QR codes de contato flutuando de forma discreta
 setInterval(() => { try { mostrarClimaTopo(); } catch (_) {} }, 60000);   // ícone do topo acompanha a fase do dia
 
 /* ---------- Carregar programação ---------- */
@@ -524,6 +585,9 @@ function render(s) {
       el.innerHTML = `${temaBF() ? `<div class="relogio-marca">${marcaHTML()}</div>` : ''}<div class="grande relogio-vivo">${$('hora').textContent}</div><div class="dia data-viva">${$('data').textContent}</div>
         ${s.titulo ? `<div class="texto" style="margin-top:4vmin">${fmt(s.titulo)}</div>` : ''}`;
       break;
+    case 'contatos':
+      el.innerHTML = htmlContatos(s);
+      break;
     case 'clima':
       el.innerHTML = cenaClima() + `<div class="cc">${htmlClima()}</div>`;
       break;
@@ -571,6 +635,38 @@ function htmlCartoes(s) {
 }
 function htmlCoracao() { return `<div class="arte coracao"><div class="halo"></div><div class="coracao-grande">${CORACAO_SVG}</div></div>`; }
 
+const CONTATOS = [{"id": "whatsapp", "url": "https://wa.me/5593992355589?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Bem%20Fazer%20Card%21", "titulo": "Fale no WhatsApp", "sub": "(93) 99235-5589", "msg": "Tire suas dúvidas no WhatsApp", "qr": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iNDUwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDQ1djQ1aC00NXoiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxMTEiIGQ9Ik0yIDIuNWg3bTMgMGgxbTIgMGgzbTMgMGgxbTEgMGgxbTEgMGgxbTcgMGgxbTIgMGg3bS00MSAxaDFtNSAwaDFtNyAwaDNtMSAwaDFtNyAwaDRtNCAwaDFtNSAwaDFtLTQxIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMm0yIDBoMW0zIDBoMm0xIDBoMW0xIDBoMW0yIDBoMW0zIDBoMm0yIDBoMW0xIDBoM20xIDBoMW0tNDEgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTEgMGgzbTQgMGgxbTEgMGgzbTEgMGgxbS00MSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMiAwaDZtMSAwaDNtMiAwaDRtMyAwaDJtMiAwaDFtMSAwaDNtMSAwaDFtLTQxIDFoMW01IDBoMW0xIDBoNW0zIDBoMW0zIDBoMm0zIDBoNW00IDBoMW01IDBoMW0tNDEgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0zMyAxaDJtMyAwaDFtNiAwaDNtMyAwaDJtNCAwaDFtLTMzIDFoMW0xIDBoNW0yIDBoMm0xIDBoMW0yIDBoNG0xIDBoMW00IDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0xIDBoNW0tMzkgMWg0bTMgMGgxbTIgMGgxbTEgMGgybTIgMGgxbTIgMGgxbTEgMGg0bTEgMGgxbTMgMGg3bTEgMGgxbTEgMGgxbS00MSAxaDFtMSAwaDNtMSAwaDFtMyAwaDVtMiAwaDJtMSAwaDFtNiAwaDJtMyAwaDFtMSAwaDFtNCAwaDFtLTM5IDFoMW01IDBoMW0yIDBoNW0xIDBoMW0xIDBoMW0xIDBoMm0xIDBoMm0xIDBoM20yIDBoMm0zIDBoMm0xIDBoMm0tMzggMWgxbTEgMGgybTUgMGgxbTEgMGgxbTIgMGgxbTcgMGgxbTEgMGgxbTMgMGgxbTEgMGgxbTEgMGgxbTEgMGgzbS00MCAxaDFtMSAwaDJtMSAwaDFtMiAwaDFtMSAwaDNtMiAwaDJtMSAwaDFtMiAwaDNtNiAwaDFtMSAwaDdtMSAwaDFtLTQxIDFoMW00IDBoOW0yIDBoMW0xIDBoMW0xIDBoMW01IDBoMm0yIDBoMW0yIDBoMW0yIDBoNG0tMzkgMWgzbTQgMGg0bTIgMGgybTIgMGgxbTIgMGgxbTIgMGgxbTEgMGgxbTMgMGgxbTMgMGgxbTIgMGgxbTEgMGgybS00MSAxaDFtMSAwaDVtMiAwaDJtMSAwaDZtMiAwaDFtMSAwaDFtMSAwaDJtMSAwaDNtMiAwaDJtMSAwaDFtMSAwaDNtLTQwIDFoNW0yIDBoMW0xIDBoMW0xIDBoMW01IDBoM20xIDBoM20yIDBoMW0xIDBoMW0xIDBoMm0yIDBoM20zIDBoMW0tMzcgMWg0bTEgMGgybTQgMGgxbTEgMGgxbTIgMGgzbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgxbTMgMGgxbTIgMGgxbS0zNyAxaDFtMyAwaDFtMSAwaDFtMSAwaDRtMiAwaDJtMSAwaDJtMSAwaDJtMiAwaDFtNCAwaDJtMiAwaDJtLTM1IDFoMW0xIDBoMm0yIDBoMm00IDBoMm03IDBoMm0zIDBoMW0zIDBoMW0zIDBoNG0tMzcgMWgxbTIgMGgzbTEgMGgzbTEgMGgxbTIgMGgzbTIgMGgybTEgMGgzbTIgMGgybTEgMGgzbTIgMGgybS0zOSAxaDJtMSAwaDJtMSAwaDFtMyAwaDVtMyAwaDJtNCAwaDNtMSAwaDFtMSAwaDFtMiAwaDJtLTM3IDFoMm0zIDBoMW0zIDBoM20xIDBoM200IDBoM20xIDBoMW0xIDBoM20yIDBoMm0yIDBoM20yIDBoMW0tNDEgMWgybTEgMGgybTEgMGgzbTIgMGg4bTEgMGgxbTQgMGgxbTEgMGgxbTEgMGgzbS0zMiAxaDFtNCAwaDFtMiAwaDFtMSAwaDRtMiAwaDJtMSAwaDFtMSAwaDRtMSAwaDFtMSAwaDFtMSAwaDJtMiAwaDRtMiAwaDFtLTM5IDFoMm0xIDBoM20xIDBoMW00IDBoNG0yIDBoMm00IDBoNW0xIDBoMW0yIDBoMm0yIDBoMW0tNDAgMWgxbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgybTEgMGgybTEgMGgybTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbTIgMGgybTMgMGgybS0zNiAxaDJtMiAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDRtMSAwaDZtMiAwaDZtMSAwaDFtMSAwaDJtLTM5IDFoMm0zIDBoMW0xIDBoMW0yIDBoMm0xIDBoMm0zIDBoMm0xIDBoM20yIDBoMW0xIDBoMm0xIDBoMW0yIDBoNG0yIDBoMW0tNDEgMWgxbTUgMGg2bTIgMGgxbTMgMGgxbTYgMGgxbTEgMGgybTQgMGg0bTIgMGgxbS00MCAxaDFtMSAwaDFtMiAwaDFtNCAwaDJtMSAwaDFtNSAwaDFtMSAwaDFtMSAwaDJtMiAwaDJtMiAwaDFtMSAwaDVtLTM4IDFoMW00IDBoMm0xIDBoM20yIDBoMW0xIDBoNG0zIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoNW0xIDBoMW0tMzEgMWgybTEgMGgybTEgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbTEgMGgxbTMgMGgxbTMgMGgxbS00MSAxaDdtMiAwaDhtMSAwaDFtMSAwaDNtMSAwaDFtMiAwaDZtMSAwaDFtMSAwaDRtLTQwIDFoMW01IDBoMW0xIDBoM20yIDBoMm01IDBoM20xIDBoMW0yIDBoMW0yIDBoMW0xIDBoMW0zIDBoMm0xIDBoMW0tNDAgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTIgMGgzbTMgMGgxbTEgMGgxbTUgMGgybTEgMGgxbTIgMGg1bTEgMGgzbS00MSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDJtMSAwaDVtMSAwaDZtNCAwaDJtMSAwaDJtMSAwaDFtMyAwaDJtLTQxIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0yIDBoM20yIDBoMW0zIDBoMW0zIDBoMW0xIDBoNG0zIDBoNG0xIDBoMW0tMzkgMWgxbTUgMGgxbTMgMGgxbTEgMGg0bTIgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTMgMGgxbTMgMGgxbTEgMGgybTEgMGgxbS00MCAxaDdtMSAwaDJtMSAwaDFtMSAwaDNtNCAwaDFtNCAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMyAwaDJtMSAwaDEiLz48L2c+PC9zdmc+Cg=="}, {"id": "site", "url": "https://bemfazercard.netlify.app/", "titulo": "Conheça nosso site", "sub": "bemfazercard.netlify.app", "msg": "Faça sua adesão pelo site", "qr": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMzAiIGhlaWdodD0iMzMwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDMzdjMzaC0zM3oiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxMTEiIGQ9Ik0yIDIuNWg3bTEgMGgxbTQgMGgzbTIgMGgzbTEgMGg3bS0yOSAxaDFtNSAwaDFtMSAwaDFtMiAwaDNtMiAwaDNtMSAwaDFtMSAwaDFtNSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW01IDBoMW0zIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTEgMGgybTEgMGgybTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtNCAwaDFtMiAwaDFtMSAwaDRtMiAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW01IDBoMW0zIDBoMW0xIDBoMm0xIDBoMm0xIDBoMm0yIDBoMW01IDBoMW0tMjkgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yMSAxaDFtMSAwaDFtMSAwaDFtMiAwaDNtMSAwaDFtLTIwIDFoMW0xIDBoMm0xIDBoM20xIDBoMm0yIDBoMW0xIDBoNG0zIDBoMW0yIDBoMW0xIDBoMm0tMjkgMWgybTEgMGgzbTIgMGgybTEgMGgxbTEgMGgzbTEgMGgzbTEgMGg0bTMgMGgxbS0yOSAxaDRtMiAwaDJtNCAwaDJtMyAwaDJtMSAwaDFtMiAwaDJtMSAwaDJtLTI4IDFoNG02IDBoM20zIDBoMW0yIDBoNW00IDBoMW0tMjggMWgzbTIgMGg0bTEgMGgybTEgMGgybTEgMGgxbTcgMGgybS0yNyAxaDJtMSAwaDFtNCAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtNCAwaDFtMSAwaDJtMyAwaDNtLTI5IDFoMW0xIDBoMW0yIDBoMm0xIDBoMW00IDBoMW01IDBoMW0zIDBoMW0yIDBoM20tMjkgMWgybTEgMGgzbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbTMgMGgxbS0yOCAxaDFtMSAwaDFtMSAwaDNtMiAwaDFtMiAwaDFtMSAwaDJtMiAwaDFtMiAwaDFtMSAwaDNtMSAwaDFtLTI3IDFoMW0xIDBoMm0zIDBoMW0xIDBoM20xIDBoM20zIDBoMW0yIDBoMW0xIDBoM20tMjggMWgxbTEgMGgxbTEgMGgxbTEgMGgxbTQgMGg1bTEgMGgxbTIgMGgxbTIgMGgybTEgMGgxbS0yMyAxaDJtMSAwaDNtMiAwaDNtMiAwaDFtMiAwaDJtNCAwaDFtLTI2IDFoMm0zIDBoMm0xIDBoMm0xIDBoM20yIDBoMTBtLTE5IDFoMW0xIDBoM20zIDBoMm0yIDBoMW0zIDBoNW0tMjkgMWg3bTEgMGgxbTIgMGgxbTIgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgybTEgMGgxbS0yOCAxaDFtNSAwaDFtMSAwaDdtMSAwaDFtMSAwaDFtMSAwaDFtMyAwaDJtMSAwaDJtLTI5IDFoMW0xIDBoM20xIDBoMW0yIDBoMW0yIDBoMW0yIDBoNG0xIDBoNW0xIDBoMm0tMjggMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTIgMGgxbTMgMGgybTIgMGgxbTEgMGgxbTEgMGgzbTIgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMiAwaDJtNCAwaDNtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtLTI5IDFoMW01IDBoMW0yIDBoMm0xIDBoMm0xIDBoMW0yIDBoMW0xIDBoMm0zIDBoMW0xIDBoMW0tMjggMWg3bTEgMGgxbTQgMGgybTMgMGgzbTEgMGgybTMgMGgxIi8+PC9nPjwvc3ZnPgo="}, {"id": "instagram", "url": "https://www.instagram.com/bemfazercard/", "titulo": "Siga no Instagram", "sub": "@bemfazercard", "msg": "Novidades e parceiros no Instagram", "qr": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMzAiIGhlaWdodD0iMzMwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDMzdjMzaC0zM3oiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxMTEiIGQ9Ik0yIDIuNWg3bTEgMGgzbTIgMGgxbTMgMGgybTMgMGg3bS0yOSAxaDFtNSAwaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDVtMSAwaDFtNSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0xIDBoMm0zIDBoMW0xIDBoMm0zIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTUgMGgybTIgMGgybTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW01IDBoMW0zIDBoM20xIDBoMW01IDBoMW0xIDBoMW01IDBoMW0tMjkgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0xOCAxaDVtMyAwaDFtLTIwIDFoMW0yIDBoN20yIDBoMW0yIDBoM20zIDBoMW0yIDBoMW0xIDBoM20tMjkgMWgybTEgMGgybTMgMGgxbTMgMGg0bTEgMGgzbTMgMGgybTEgMGgybS0yNyAxaDJtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtMyAwaDNtMiAwaDFtLTI2IDFoMW0xIDBoMW00IDBoMW0xIDBoMW0zIDBoNG0zIDBoMm0yIDBoMW0yIDBoMW0tMjkgMWgybTQgMGgxbTEgMGg4bTIgMGgzbTEgMGgybTQgMGgxbS0yNyAxaDJtMSAwaDFtMSAwaDJtMSAwaDJtMSAwaDZtMyAwaDFtMSAwaDVtLTI5IDFoMm0xIDBoNm0xIDBoMW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0yIDBoMW0xIDBoMW0tMjkgMWgxbTIgMGgybTMgMGgxbTEgMGgybTIgMGgxbTQgMGgybTIgMGgybTEgMGgxbTEgMGgxbS0yOCAxaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMSAwaDJtOSAwaDFtLTI2IDFoMm02IDBoMm0yIDBoMm0xIDBoMW0xIDBoNW0yIDBoMW0xIDBoMm0tMjggMWgybTQgMGg3bTIgMGgybTEgMGgybTEgMGgybTIgMGgxbTIgMGgxbS0yOSAxaDJtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDJtMiAwaDFtMiAwaDZtLTI3IDFoMm0xIDBoNG0xIDBoNG0xIDBoMm0yIDBoMW0xIDBoOW0tMjAgMWgxbTEgMGgzbTEgMGgybTIgMGgxbTEgMGgxbTMgMGgybS0yNiAxaDdtMSAwaDNtMyAwaDRtMSAwaDJtMSAwaDFtMSAwaDJtLTI2IDFoMW01IDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0xIDBoMm0zIDBoMW0yIDBoMW0tMjggMWgxbTEgMGgzbTEgMGgxbTEgMGgzbTEgMGg1bTIgMGg3bTIgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMiAwaDFtMyAwaDRtMSAwaDJtMSAwaDFtNCAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoNW0yIDBoMW0zIDBoMm0xIDBoM20tMjkgMWgxbTUgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTUgMGgzbTEgMGgybTEgMGgxbS0yOSAxaDdtMSAwaDFtMSAwaDRtMSAwaDFtMyAwaDNtMiAwaDIiLz48L2c+PC9zdmc+Cg=="}];
+const ICONES = {
+  whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.1-.4z"/></svg>',
+  site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>'
+};
+const COR_CONT = {whatsapp: '#25d366', site: '#e8217f', instagram: '#d6249f'};
+function icone(id) { return `<span class="ic-cont ic-${id}">${ICONES[id]}</span>`; }
+function htmlContatos(s) {
+  return `<div class="ct-topo">${s.etiqueta ? `<div class="etiqueta">${esc(s.etiqueta)}</div>` : ''}<div class="titulo">${fmt(s.titulo || 'Fale com a *gente*')}</div></div>
+    <div class="ct-cards">${CONTATOS.map(c => `<div class="ct-card"><div class="ct-qr"><img src="${c.qr}" alt=""></div>
+      <div><div class="ct-t">${icone(c.id)}${esc(c.titulo)}</div><div class="ct-s">${esc(c.sub)}</div><div class="ct-m">${esc(c.msg)}</div></div></div>`).join('')}</div>
+    <div class="ct-dica"><span class="cel">📱</span>${esc(s.texto || 'Aponte a câmera do celular para o QR code')}</div>`;
+}
+// selo flutuante: aparece de tempos em tempos, alternando contato e canto da tela
+let qfN = 0, qfTimer = null;
+function qrFlutuante() {
+  clearTimeout(qfTimer);
+  const box = $('qrFlut');
+  const atual = fila[idx];
+  if (!canal || canal.qrFlutuante === false || !atual || atual.tipo === 'contatos') { box.classList.remove('on'); qfTimer = setTimeout(qrFlutuante, 8000); return; }
+  const c = CONTATOS[qfN % CONTATOS.length], pos = ['p-bd', 'p-be'][qfN % 2];
+  qfN++;
+  box.querySelector('img').src = c.qr;
+  box.querySelector('.qf-t').innerHTML = icone(c.id) + esc(c.titulo);
+  box.querySelector('.qf-s').textContent = c.sub;
+  box.style.setProperty('--qfcor', COR_CONT[c.id]);
+  box.classList.remove('p-bd', 'p-be', 'p-cd'); box.classList.add(pos);
+  const r = $('rodape'); $('tela').style.setProperty('--hRod', r && r.style.display !== 'none' ? r.offsetHeight + 'px' : '0px');
+  void box.offsetWidth; box.classList.add('on');
+  qfTimer = setTimeout(() => { box.classList.remove('on'); qfTimer = setTimeout(qrFlutuante, 9000); }, 14000);
+}
 function proximo() {
   clearTimeout(timer);
   if (!fila.length) return;
@@ -590,6 +686,7 @@ function proximo() {
     el.style.setProperty('--dur', (seg + 1.5) + 's');
   }
   palco.appendChild(el);
+  if (s.tipo === 'contatos') $('qrFlut').classList.remove('on');
   [...palco.children].forEach(c => { if (c !== el && !c.classList.contains('saindo')) {
     c.classList.remove('ativo'); c.classList.add('saindo', 'sai-' + tr);
     setTimeout(() => {
