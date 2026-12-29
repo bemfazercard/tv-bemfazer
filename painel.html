@@ -553,7 +553,7 @@ function editarSlide(id) {
   if (t === 'manchetes') h += `<div class="aviso-box">Mostra as manchetes mais recentes (título, fonte e horário) buscadas pelo robô de notícias (veja o LEIA-ME).
     A cada exibição mostra manchetes diferentes. <b>Só aparece quando a TV tem internet.</b></div>`
     + campo('Etiqueta', 'etiqueta', s) + campo('Quantas manchetes por tela (1 a 6, vazio = automático)', 'quantidade', s, 'number', 'min="1" max="6"');
-  if (t === 'contatos') h += `<div class="aviso-box">Mostra os 3 QR codes juntos, cada um com o seu nome: <b>WhatsApp</b> (93) 99235-5589, <b>site</b> bemfazercard.netlify.app e <b>Instagram</b> @bemfazercard.
+  if (t === 'contatos') h += `<div class="aviso-box">Mostra os 3 QR codes juntos, cada um com o seu nome: <b>WhatsApp</b> (93) 99235-5589, <b>site</b> bemfazercard.com.br e <b>Instagram</b> @bemfazercard.
     Os QR codes também aparecem sozinhos, flutuando no canto da tela, durante os outros conteúdos (dá para desligar na aba Canais).</div>`
     + campo('Etiqueta', 'etiqueta', s) + campo('Título', 'titulo', s) + campo('Frase de baixo', 'texto', s);
   if (t === 'imagem' || t === 'video') h += campo('Nome do parceiro (só para você achar na lista)', 'titulo', s, 'text', 'placeholder="ex.: Farmácia Confiança"');
