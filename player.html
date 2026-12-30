@@ -279,31 +279,24 @@
   .ic-whatsapp { background: #25d366; }
   .ic-site { background: linear-gradient(135deg, #ff4f9a, #9b2bd6); }
   .ic-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-  /* selo flutuante discreto */
-  #qrFlut { position: absolute; z-index: 6; display: flex; align-items: center; gap: 1.6vmin; padding: 1.3vmin 2vmin 1.3vmin 1.3vmin;
-    background: rgba(20, 10, 40, .78); border: .15vmin solid rgba(255,255,255,.18); border-radius: 2.2vmin;
-    box-shadow: 0 1.5vmin 4vmin rgba(0,0,0,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    opacity: 0; pointer-events: none; transform: translateY(3vmin) scale(.92); transition: opacity .8s ease, transform .8s cubic-bezier(.22,.9,.25,1); }
+  /* selo flutuante discreto: só aparece num canto LIVRE (nunca em cima de texto ou de informação da arte) */
+  #qrFlut { position: absolute; z-index: 6; left: 0; top: 0; padding: 1.1vmin 1.3vmin 1.2vmin;
+    background: rgba(20, 10, 40, .80); border: .15vmin solid rgba(255,255,255,.18); border-radius: 2vmin;
+    box-shadow: 0 1.2vmin 3vmin rgba(0,0,0,.4); opacity: 0; pointer-events: none; transform: translateY(2vmin) scale(.92);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.22,.9,.25,1); }
   #qrFlut.on { opacity: 1; transform: none; }
   #qrFlut.on .qf-in { animation: qfFlutua 5s ease-in-out infinite; }
-  @keyframes qfFlutua { 50% { transform: translateY(-.8vmin); } }
-  #qrFlut .qf-in { display: flex; align-items: center; gap: 1.6vmin; }
-  #qrFlut .qf-qr { position: relative; width: 13vmin; height: 13vmin; background: #fff; border-radius: 1.2vmin; padding: .6vmin; flex: 0 0 auto; }
+  @keyframes qfFlutua { 50% { transform: translateY(-.6vmin); } }
+  #qrFlut .qf-in { display: flex; flex-direction: column; align-items: center; }
+  #qrFlut .qf-qr { position: relative; width: 12vmin; height: 12vmin; background: #fff; border-radius: 1vmin; padding: .5vmin; }
   #qrFlut .qf-qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
-  #qrFlut .qf-qr::after { content: ''; position: absolute; top: -.5vmin; right: -.5vmin; bottom: -.5vmin; left: -.5vmin; border-radius: 1.6vmin; border: .3vmin solid var(--qfcor, #e8217f); opacity: 0; animation: qfAnel 2.6s ease-out infinite; }
+  #qrFlut .qf-qr::after { content: ''; position: absolute; top: -.5vmin; right: -.5vmin; bottom: -.5vmin; left: -.5vmin; border-radius: 1.4vmin; border: .3vmin solid var(--qfcor, #e8217f); opacity: 0; animation: qfAnel 2.6s ease-out infinite; }
   @keyframes qfAnel { 0% { opacity: .9; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.12); } }
-  #qrFlut .qf-txt { display: flex; flex-direction: column; gap: .5vmin; white-space: nowrap; }
-  #qrFlut .qf-t { display: flex; align-items: center; gap: 1vmin; font-size: 2.3vmin; font-weight: 800; color: #fff; line-height: 1.1; }
-  #qrFlut .qf-t .ic-cont { width: 3.6vmin; height: 3.6vmin; }
-  #qrFlut .qf-s { font-size: 1.9vmin; font-weight: 600; color: rgba(255,255,255,.8); }
-  #qrFlut .qf-c { font-size: 1.7vmin; font-weight: 600; color: #ffb3d6; display: flex; align-items: center; gap: .7vmin; }
-  #qrFlut .qf-c i { font-style: normal; display: inline-block; animation: qfAponta 1.6s ease-in-out infinite; }
-  @keyframes qfAponta { 50% { transform: translateX(-.8vmin); } }
-  #qrFlut.on .qf-t, #qrFlut.on .qf-s, #qrFlut.on .qf-c { animation: tSobe .7s cubic-bezier(.22,.9,.25,1) both; }
-  #qrFlut.on .qf-s { animation-delay: .15s; } #qrFlut.on .qf-c { animation-delay: .3s; }
-  #qrFlut.p-bd { right: 3vmin; bottom: 3vmin; } #qrFlut.p-be { left: 3vmin; bottom: 3vmin; }
-  #qrFlut.p-cd { right: 3vmin; top: 50%; margin-top: -9vmin; }
-  #tela:not(.tela-cheia) #qrFlut.p-bd, #tela:not(.tela-cheia) #qrFlut.p-be { bottom: calc(3vmin + var(--hRod, 0px)); }
+  #qrFlut .qf-t { display: flex; align-items: center; gap: .7vmin; margin-top: .9vmin; font-size: 1.8vmin; font-weight: 800; color: #fff; white-space: nowrap; }
+  #qrFlut .qf-t .ic-cont { width: 2.6vmin; height: 2.6vmin; }
+  #qrFlut .qf-s { margin-top: .3vmin; font-size: 1.45vmin; font-weight: 600; color: rgba(255,255,255,.8); white-space: nowrap; }
+  #qrFlut.on .qf-t, #qrFlut.on .qf-s { animation: tSobe .7s cubic-bezier(.22,.9,.25,1) both; }
+  #qrFlut.on .qf-s { animation-delay: .15s; }
   /* tela "Fale com a gente" com os 3 QR codes */
   .m-contatos { flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5vmin 6vmin; gap: 3vmin; }
   .m-contatos .ct-topo .etiqueta { margin: 0 auto 1.4vmin; }
@@ -345,7 +338,7 @@
     <div id="direita"><div id="climaTopo"></div><div id="relogio"><div class="h" id="hora">--:--</div><div class="d" id="data"></div></div></div>
   </div>
   <div id="palco"></div>
-  <div id="qrFlut"><div class="qf-in"><div class="qf-qr"><img alt=""></div><div class="qf-txt"><div class="qf-t"></div><div class="qf-s"></div><div class="qf-c"><i>◀</i> aponte a câmera do celular</div></div></div></div>
+  <div id="qrFlut"><div class="qf-in"><div class="qf-qr"><img alt=""></div><div class="qf-t"></div><div class="qf-s"></div></div></div>
   <div id="rodape" style="display:none"><div class="rotulo" id="rotuloRodape">Notícias</div><div class="faixa"><span id="faixa"></span></div></div>
 </div>
 <div id="msg"></div>
@@ -649,24 +642,78 @@ function htmlContatos(s) {
       <div><div class="ct-t">${icone(c.id)}${esc(c.titulo)}</div><div class="ct-s">${esc(c.sub)}</div><div class="ct-m">${esc(c.msg)}</div></div></div>`).join('')}</div>
     <div class="ct-dica"><span class="cel">📱</span>${esc(s.texto || 'Aponte a câmera do celular para o QR code')}</div>`;
 }
-// selo flutuante: aparece de tempos em tempos, alternando contato e canto da tela
-let qfN = 0, qfTimer = null;
+// ---------- selo flutuante: só entra num canto que esteja LIVRE ----------
+// Livre = sem texto, logo ou imagem da tela por baixo; nas artes dos parceiros, área lisa da imagem (sem informação).
+let qfN = 0, qfTimer = null, qfAtivo = false;
+const qfCanvas = document.createElement('canvas');
+function cruza(a, b, m) { return a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y; }
+function obstaculosDOM(slide) {
+  const r = [], add = q => { if (q.width > 2 && q.height > 2) r.push({x: q.left, y: q.top, w: q.width, h: q.height}); };
+  const raizes = [slide, $('topo'), $('rodape')].filter(e => e && e.offsetParent !== null && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden');
+  raizes.forEach(raiz => {
+    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) { if (!n.nodeValue.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); [...rg.getClientRects()].forEach(add); }
+    raiz.querySelectorAll('img, svg, canvas, video, .cartao, .icone').forEach(e => { if (!e.closest('#qrFlut')) add(e.getBoundingClientRect()); });
+  });
+  return r;
+}
+// área da arte (imagem do parceiro) é lisa nesse retângulo? Mede variação de brilho e bordas.
+function areaLisaNaArte(img, cand) {
+  if (!img.complete || !img.naturalWidth) return false;
+  const b = img.getBoundingClientRect(), esc = Math.min(b.width / img.naturalWidth, b.height / img.naturalHeight);
+  const dw = img.naturalWidth * esc, dh = img.naturalHeight * esc, dx = b.left + (b.width - dw) / 2, dy = b.top + (b.height - dh) / 2;
+  const arte = {x: dx, y: dy, w: dw, h: dh};
+  if (!cruza(cand, arte, 0)) return true;                                   // fora da arte (faixa vazia)
+  const sx = (cand.x - dx) / esc, sy = (cand.y - dy) / esc, sw = cand.w / esc, sh = cand.h / esc;
+  const W = 48, H = Math.max(8, Math.round(48 * cand.h / cand.w));
+  qfCanvas.width = W; qfCanvas.height = H;
+  const cx = qfCanvas.getContext('2d');
+  try { cx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H); var d = cx.getImageData(0, 0, W, H).data; } catch (_) { return false; }
+  let soma = 0, soma2 = 0, borda = 0; const L = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) { const l = .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2]; L[i] = l; soma += l; soma2 += l * l; }
+  for (let y = 0; y < H; y++) for (let x = 1; x < W; x++) borda += Math.abs(L[y * W + x] - L[y * W + x - 1]);
+  for (let y = 1; y < H; y++) for (let x = 0; x < W; x++) borda += Math.abs(L[y * W + x] - L[(y - 1) * W + x]);
+  const n = W * H, media = soma / n, desvio = Math.sqrt(Math.max(0, soma2 / n - media * media)), bordaMedia = borda / (2 * n);
+  return desvio < 11 && bordaMedia < 2.2;
+}
+function lugarLivre() {
+  const slide = palco.lastElementChild, box = $('qrFlut');
+  if (!slide) return null;
+  const s = fila[idx] || {};
+  if (s.tipo === 'video' || s.tipo === 'contatos') return null;            // vídeo muda o tempo todo: não cobre
+  const T = $('tela').getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight, m = Math.round(Math.min(T.width, T.height) * .03);
+  const topo = $('topo'), hTopo = topo && !$('tela').classList.contains('tela-cheia') ? topo.getBoundingClientRect().bottom - T.top : 0;
+  const rod = $('rodape'), hRod = rod && rod.offsetParent !== null && getComputedStyle(rod).display !== 'none' ? T.bottom - rod.getBoundingClientRect().top : 0;
+  const xs = {e: m, d: T.width - m - bw}, ys = {t: hTopo + m, m: (T.height - bh) / 2, b: T.height - hRod - m - bh};
+  const ordem = qfN % 2 ? ['be', 'bd', 'te', 'td', 'me', 'md'] : ['bd', 'be', 'td', 'te', 'md', 'me'];
+  const img = s.tipo === 'imagem' ? slide.querySelector('img') : null;
+  const obst = img ? [] : obstaculosDOM(slide);
+  for (const p of ordem) {
+    const c = {x: T.left + xs[p[1] === 'e' ? 'e' : 'd'], y: T.top + ys[p[0]], w: bw, h: bh};
+    const folga = {x: c.x - m * .6, y: c.y - m * .6, w: c.w + m * 1.2, h: c.h + m * 1.2};   // checa também a volta do selo
+    if (img ? areaLisaNaArte(img, folga) : !obst.some(o => cruza(c, o, m * .6))) return {x: c.x - T.left, y: c.y - T.top};
+  }
+  return null;
+}
+function qrEsconder() { $('qrFlut').classList.remove('on'); qfAtivo = false; }
 function qrFlutuante() {
   clearTimeout(qfTimer);
   const box = $('qrFlut');
-  const atual = fila[idx];
-  if (!canal || canal.qrFlutuante === false || !atual || atual.tipo === 'contatos') { box.classList.remove('on'); qfTimer = setTimeout(qrFlutuante, 8000); return; }
-  const c = CONTATOS[qfN % CONTATOS.length], pos = ['p-bd', 'p-be'][qfN % 2];
-  qfN++;
+  if (!canal || canal.qrFlutuante === false) { qrEsconder(); qfTimer = setTimeout(qrFlutuante, 8000); return; }
+  const c = CONTATOS[qfN % CONTATOS.length];
   box.querySelector('img').src = c.qr;
   box.querySelector('.qf-t').innerHTML = icone(c.id) + esc(c.titulo);
   box.querySelector('.qf-s').textContent = c.sub;
   box.style.setProperty('--qfcor', COR_CONT[c.id]);
-  box.classList.remove('p-bd', 'p-be', 'p-cd'); box.classList.add(pos);
-  const r = $('rodape'); $('tela').style.setProperty('--hRod', r && r.style.display !== 'none' ? r.offsetHeight + 'px' : '0px');
-  void box.offsetWidth; box.classList.add('on');
-  qfTimer = setTimeout(() => { box.classList.remove('on'); qfTimer = setTimeout(qrFlutuante, 9000); }, 14000);
+  const lugar = lugarLivre();
+  if (!lugar) { qrEsconder(); qfTimer = setTimeout(qrFlutuante, 4000); return; }   // sem canto livre: espera a próxima tela
+  qfN++;
+  box.style.left = lugar.x + 'px'; box.style.top = lugar.y + 'px';
+  void box.offsetWidth; box.classList.add('on'); qfAtivo = true;
+  qfTimer = setTimeout(() => { qrEsconder(); qfTimer = setTimeout(qrFlutuante, 9000); }, 14000);
 }
+// ao trocar de tela, o selo sai e só volta se a nova tela tiver canto livre
+function qrTrocouTela() { if (qfAtivo) { qrEsconder(); clearTimeout(qfTimer); qfTimer = setTimeout(qrFlutuante, 2500); } }
 function proximo() {
   clearTimeout(timer);
   if (!fila.length) return;
@@ -686,7 +733,7 @@ function proximo() {
     el.style.setProperty('--dur', (seg + 1.5) + 's');
   }
   palco.appendChild(el);
-  if (s.tipo === 'contatos') $('qrFlut').classList.remove('on');
+  qrTrocouTela();
   [...palco.children].forEach(c => { if (c !== el && !c.classList.contains('saindo')) {
     c.classList.remove('ativo'); c.classList.add('saindo', 'sai-' + tr);
     setTimeout(() => {
